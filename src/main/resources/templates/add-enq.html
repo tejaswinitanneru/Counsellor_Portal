@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Enquiry</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+}
+
+.navbar {
+    background: #102b4e;
+    padding: 20px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #102b4e;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #334155;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #1769d2;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #1769d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d4da3;
+}
+
+.success {
+    color: green;
+    text-align: center;
+}
+
+.error {
+    color: red;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .container {
+        margin: 20px;
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/view-enquiries}">View Enquiries</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div class="container">
+
+    <h2>Add Student Enquiry</h2>
+
+    <p class="subtitle">
+        Enter the student's enquiry information.
+    </p>
+
+    <p class="success"
+       th:if="${success}"
+       th:text="${success}">
+    </p>
+
+    <p class="error"
+       th:if="${error}"
+       th:text="${error}">
+    </p>
+
+    <form th:action="@{/enquiry}" method="post">
+
+        <label>Student Name</label>
+
+        <input type="text"
+               name="stuName"
+               placeholder="Enter student name"
+               required>
+
+        <label>Student Phone</label>
+
+        <input type="tel"
+               name="stuPhno"
+               placeholder="Enter phone number"
+               required>
+
+        <label>Class Mode</label>
+
+        <select name="classMode" required>
+            <option value="">Select Class Mode</option>
+            <option value="ONLINE">Online</option>
+            <option value="CLASSROOM">Classroom</option>
+        </select>
+
+        <label>Course</label>
+
+        <select name="courseId" required>
+
+            <option value="">Select Course</option>
+
+            <option th:each="course : ${courses}"
+                    th:value="${course.courseId}"
+                    th:text="${course.courseName}">
+            </option>
+
+        </select>
+
+        <label>Enquiry Status</label>
+
+        <select name="enqStatus" required>
+            <option value="">Select Status</option>
+            <option value="NEW">New</option>
+            <option value="ENROLLED">Enrolled</option>
+            <option value="LOST">Lost</option>
+        </select>
+
+        <button type="submit">
+            Save Enquiry
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

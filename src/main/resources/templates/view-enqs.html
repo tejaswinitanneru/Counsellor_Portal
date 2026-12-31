@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Enquiries</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+}
+
+.navbar {
+    background: #102b4e;
+    padding: 20px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h2 {
+    color: #102b4e;
+}
+
+.filter-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    min-width: 180px;
+}
+
+button {
+    padding: 12px 22px;
+    background: #1769d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.clear-btn {
+    display: inline-block;
+    padding: 12px 18px;
+    background: #64748b;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    background: #eaf2fc;
+    color: #102b4e;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+.edit-btn {
+    background: #16a34a;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/enquiry}">Add Enquiry</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div class="container">
+
+    <h2>Student Enquiries</h2>
+
+    <div class="filter-box">
+
+        <h3>Search Enquiries</h3>
+
+        <form th:action="@{/filter-enqs}"
+              th:object="${filter}"
+              method="post">
+
+            <div class="filters">
+
+                <select th:field="*{classMode}">
+                    <option value="">All Class Modes</option>
+                    <option value="ONLINE">Online</option>
+                    <option value="CLASSROOM">Classroom</option>
+                </select>
+
+                <select th:field="*{courseId}">
+
+                    <option value="">All Courses</option>
+
+                    <option th:each="course : ${courses}"
+                            th:value="${course.courseId}"
+                            th:text="${course.courseName}">
+                    </option>
+
+                </select>
+
+                <select th:field="*{enqStatus}">
+                    <option value="">All Statuses</option>
+                    <option value="NEW">New</option>
+                    <option value="ENROLLED">Enrolled</option>
+                    <option value="LOST">Lost</option>
+                </select>
+
+                <button type="submit">Search</button>
+
+                <a class="clear-btn"
+                   th:href="@{/view-enquiries}">
+                    Clear
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Phone</th>
+                <th>Class Mode</th>
+                <th>Course</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="enq : ${enqs}">
+
+                <td th:text="${enq.enqId}"></td>
+
+                <td th:text="${enq.stuName}"></td>
+
+                <td th:text="${enq.stuPhno}"></td>
+
+                <td th:text="${enq.classMode}"></td>
+
+                <td th:text="${enq.course.courseName}"></td>
+
+                <td th:text="${enq.enqStatus}"></td>
+
+                <td>
+                    <a class="edit-btn"
+                       th:href="@{/edit-enq(enqId=${enq.enqId})}">
+                        Edit
+                    </a>
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+        <p th:if="${#lists.isEmpty(enqs)}">
+            No enquiries found.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Enquiry</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+}
+
+.navbar {
+    background: #102b4e;
+    padding: 20px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #102b4e;
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #15803d;
+}
+
+.cancel-btn {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #64748b;
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .container {
+        margin: 20px;
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a th:href="@{/dashboard}">Dashboard</a>
+    <a th:href="@{/view-enquiries}">View Enquiries</a>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<div class="container">
+
+    <h2>Edit Student Enquiry</h2>
+
+    <form th:action="@{/update-enquiry}"
+          method="post">
+
+        <input type="hidden"
+               name="enqId"
+               th:value="${enquiryDto.enqId}">
+
+        <label>Student Name</label>
+
+        <input type="text"
+               name="stuName"
+               th:value="${enquiryDto.stuName}"
+               required>
+
+        <label>Student Phone</label>
+
+        <input type="tel"
+               name="stuPhno"
+               th:value="${enquiryDto.stuPhno}"
+               required>
+
+        <label>Class Mode</label>
+
+        <select name="classMode" required>
+
+            <option value="ONLINE"
+                    th:selected="${enquiryDto.classMode == 'ONLINE'}">
+                Online
+            </option>
+
+            <option value="CLASSROOM"
+                    th:selected="${enquiryDto.classMode == 'CLASSROOM'}">
+                Classroom
+            </option>
+
+        </select>
+
+        <label>Course</label>
+
+        <select name="courseId" required>
+
+            <option th:each="course : ${courses}"
+                    th:value="${course.courseId}"
+                    th:text="${course.courseName}"
+                    th:selected="${course.courseId == enquiryDto.courseId}">
+            </option>
+
+        </select>
+
+        <label>Enquiry Status</label>
+
+        <select name="enqStatus" required>
+
+            <option value="NEW"
+                    th:selected="${enquiryDto.enqStatus == 'NEW'}">
+                New
+            </option>
+
+            <option value="ENROLLED"
+                    th:selected="${enquiryDto.enqStatus == 'ENROLLED'}">
+                Enrolled
+            </option>
+
+            <option value="LOST"
+                    th:selected="${enquiryDto.enqStatus == 'LOST'}">
+                Lost
+            </option>
+
+        </select>
+
+        <button type="submit">
+            Update Enquiry
+        </button>
+
+        <a class="cancel-btn"
+           th:href="@{/view-enquiries}">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
